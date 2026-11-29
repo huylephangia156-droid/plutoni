@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plutoni (Plutonium — Pu - 94) | Họ Actini & Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070b14',
+                        energy: {
+                            DEFAULT: '#38bdf8',
+                            glow: '#7dd3fc',
+                            cyan: '#22d3ee',
+                        },
+                        radiant: {
+                            DEFAULT: '#a855f7',
+                            bright: '#c084fc',
+                            indigo: '#818cf8',
+                        },
+                        slate: {
+                            850: '#101828',
+                            900: '#0c1322',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thẻ kính mờ đồng nhất giao diện nền tối sâu Obsidian / Slate */
+        .glass-panel {
+            background: rgba(12, 19, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-panel-glow {
+            background: linear-gradient(155deg, rgba(168, 85, 247, 0.13), rgba(12, 19, 34, 0.92) 48%, rgba(56, 189, 248, 0.11));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(192, 132, 252, 0.30);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-radiant selection:text-white">
+
+    <!-- 1. Thanh điều hướng dính (sticky) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Huy hiệu nhận diện 94 Pu — Plutonium -->
+                <a href="#overview" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-radiant/30 via-radiant-indigo/20 to-energy/25 border border-radiant-bright/60 flex flex-col items-center justify-center shadow-[0_0_18px_rgba(168,85,247,0.32)] group-hover:border-energy-glow transition-all">
+                        <span class="text-[10px] font-mono leading-none text-energy-glow font-bold">94</span>
+                        <span class="text-base font-extrabold leading-tight text-white">Pu</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-radiant-bright via-radiant-indigo to-energy-glow block leading-none">
+                            94 Pu — Plutonium
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Nhóm Actini • Chu kỳ 7 • Siêu urani</span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-energy-glow hover:bg-slate-900/80 transition-all">Tổng quan</a>
+                    <a href="#atom" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Mô hình nguyên tử</a>
+                    <a href="#properties" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Tính chất &amp; Ứng dụng</a>
+                    <a href="#lab" class="px-3 py-2 rounded-lg text-sm font-medium text-energy-glow hover:text-white bg-radiant/15 border border-radiant-bright/35 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-energy-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3h6"></path>
+                            <path d="M10 9V3"></path>
+                            <path d="M14 9V3"></path>
+                            <path d="M6.2 18.4 10 9h4l3.8 9.4A2 2 0 0 1 15.95 21H8.05a2 2 0 0 1-1.85-2.6Z"></path>
+                        </svg>
+                        <span>Phòng thí nghiệm ảo</span>
+                    </a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="Mở menu điều hướng">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-energy-glow">Tổng quan</a>
+            <a href="#atom" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Mô hình nguyên tử</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Tính chất &amp; Ứng dụng</a>
+            <a href="#lab" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-energy-glow hover:bg-slate-800">Phòng thí nghiệm ảo</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Tổng quan (#overview) -->
+    <section id="overview" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Quầng sáng nền tím – chàm phóng xạ & xanh ngọc / xanh lam năng lượng -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-radiant/14 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-energy/12 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Lịch sử khám phá, đặc tính vật lý & đồng vị -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-radiant-bright/40 text-radiant-bright text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(168,85,247,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-energy-cyan animate-pulse"></span>
+                        94 Pu — Plutonium · Nhóm Actini · Chu kỳ 7
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Plutoni <span class="text-transparent bg-clip-text bg-gradient-to-r from-radiant-bright via-radiant-indigo to-energy-glow">(Plutonium — Pu)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Plutoni</strong> (ký hiệu <strong class="text-radiant-bright font-mono">Pu</strong>, số hiệu nguyên tử <strong class="text-energy-glow font-mono">94</strong>) là <strong class="text-white">kim loại phóng xạ thuộc họ Actini</strong>, được phát hiện vào cuối năm <span class="font-mono text-white">1940</span> / đầu năm <span class="font-mono text-white">1941</span> bởi nhóm nghiên cứu gồm <strong class="text-white">Glenn T. Seaborg</strong>, <strong class="text-white">Edwin McMillan</strong>, <strong class="text-white">Joseph W. Kennedy</strong> và <strong class="text-white">Arthur Wahl</strong> thông qua bắn phá đồng vị urani bằng hạt deuteron. Nguyên tố được đặt theo hành tinh lùn <strong class="text-radiant-bright">Diêm Vương (Pluto)</strong>, tiếp nối mạch tên gọi theo Sao Thiên Vương (Uranus) và Sao Hải Vương (Neptune).
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Kim loại Plutoni mới đánh bóng có <strong class="text-slate-200">ánh trắng bạc</strong> nhưng nhanh chóng xỉn màu khi tiếp xúc không khí, nổi bật với <strong class="text-radiant-bright">6 thù hình tinh thể rắn (<span class="font-mono">α, β, γ, δ, δ', ε</span>)</strong> kèm biến đổi khối lượng riêng và giãn nở phức tạp theo nhiệt độ, cùng nhiều trạng thái oxy hóa <strong class="text-energy-glow font-mono">+3, +4, +5, +6</strong>. Đồng vị tiêu biểu <strong class="text-radiant-bright font-mono">²³⁹Pu</strong> (<span class="font-mono text-slate-200">T₁/₂ ≈ 24,110 năm</span>) giữ vai trò trung tâm trong vật lý và năng lượng hạt nhân, bên cạnh các đồng vị đáng chú ý như <strong class="text-energy-cyan font-mono">²³⁸Pu</strong> và <strong class="text-radiant-indigo font-mono">²⁴⁰Pu</strong>.
+                    </p>
+
+                    <!-- 3 Thẻ nổi bật nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="glass-panel rounded-2xl p-4 hover:border-radiant-bright/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Đồng vị tiêu biểu ²³⁹Pu</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-radiant-bright">T₁/₂ ≈ 24,110 năm</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Phân rã α • Kèm ²³⁸Pu &amp; ²⁴⁰Pu</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-energy-glow/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">6 thù hình tinh thể rắn</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-energy-glow">α, β, γ, δ, δ', ε</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Pha α ≈ 19.84 g/cm³ • Nóng chảy ~640 °C</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-energy-cyan/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Trạng thái oxy hóa</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-energy-cyan">+3, +4, +5, +6</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Cấu hình [Rn] 5f⁶ 7s²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố chuẩn bảng tuần hoàn 94 Pu & Bảng 8 thông số lý - hóa -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-7 shadow-[0_0_45px_rgba(168,85,247,0.18)] relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-radiant-bright via-radiant-indigo to-energy-cyan"></div>
+
+                        <!-- Ô nguyên tố chuẩn bảng tuần hoàn 94 Pu -->
+                        <div class="flex items-center justify-between bg-obsidian/90 border border-radiant-bright/40 rounded-2xl p-5 mb-5 relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-radiant/30 via-radiant-indigo/20 to-energy/25 rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-energy-glow">94</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-radiant/20 text-radiant-bright border border-radiant-bright/35">Nhóm Actini • Chu kỳ 7</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-radiant-bright to-energy-glow block my-1 drop-shadow-[0_0_16px_rgba(192,132,252,0.5)]">Pu</span>
+                                <span class="text-sm font-semibold text-white block">Plutoni (Plutonium)</span>
+                                <span class="text-xs font-mono text-slate-400">[Rn] 5f⁶ 7s² • 6 thù hình</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">~244 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>24</div>
+                                <div>8</div>
+                                <div class="text-energy-glow font-bold">2</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng 8 thông số lý - hóa trọng tâm -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-radiant-bright mb-2.5 flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                            8 Thông số lý – hóa trọng tâm
+                        </h3>
+
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Số hiệu nguyên tử</span>
+                                <span class="font-mono font-bold text-white text-right">94</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nguyên tử khối chuẩn</span>
+                                <span class="font-mono text-xs font-bold text-energy-glow text-right">~244 u (đồng vị bền nhất/đặc trưng ²³⁹Pu ~239.05 u)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono text-xs font-semibold text-radiant-bright text-right">[Rn] 5f⁶ 7s²</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Đồng vị tiêu biểu</span>
+                                <span class="font-mono text-xs font-semibold text-white text-right">²³⁹Pu (T₁/₂ ≈ 24.110 năm, phân rã α)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy</span>
+                                <span class="font-mono font-semibold text-energy-cyan text-right">~640 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nhiệt độ sôi</span>
+                                <span class="font-mono font-semibold text-energy-cyan text-right">~3228 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Khối lượng riêng (pha α)</span>
+                                <span class="font-mono text-xs font-semibold text-energy-glow text-right">~19.84 g/cm³ (đặc thù nhiều thù hình)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nguồn gốc</span>
+                                <span class="text-right text-slate-300 text-xs">Tổng hợp / Lò phản ứng hạt nhân &amp; vết cực nhỏ tự nhiên</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D tương tác (#atom) -->
+    <section id="atom" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Mô hình nguyên tử Bohr 2D tương tác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Plutoni (<sup>239</sup>Pu) &amp; Phân Rã Alpha</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô phỏng đồng vị <strong class="text-radiant-bright font-mono">²³⁹Pu</strong> gồm <strong class="text-rose-400">94 proton</strong>, <strong class="text-slate-300">145 neutron</strong> và <strong class="text-energy-glow">94 electron</strong> trên 7 lớp vỏ: <span class="font-mono text-white">2, 8, 18, 32, 24, 8, 2</span>. Nhấp trực tiếp lên các quỹ đạo trên canvas hoặc chọn nút <span class="font-mono text-radiant-bright">Lớp 1</span> đến <span class="font-mono text-radiant-bright">Lớp 7</span> để xem chi tiết cấu hình <span class="font-mono text-energy-cyan">[Rn] 5f⁶ 7s²</span> và tính đa hóa trị <span class="font-mono text-white">+3, +4, +5, +6</span>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử 2D -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[510px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái hạt nhân & lớp vỏ trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-obsidian/90 backdrop-blur border border-radiant-bright/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-radiant-bright" id="pu-atom-title">Hạt nhân ²³⁹Pu (94 p⁺, 145 n⁰) • 94 e⁻</div>
+                            <div class="text-slate-300 mt-0.5" id="pu-atom-sub">7 lớp vỏ: 2, 8, 18, 32, 24, 8, 2 • [Rn] 5f⁶ 7s²</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển: Tạm dừng/Tiếp tục, Tốc độ quay, Đặt lại 239Pu & Phân rã Alpha -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="togglePuAtomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <svg id="pu-play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="6" y="4" width="4" height="16"></rect>
+                                        <rect x="14" y="4" width="4" height="16"></rect>
+                                    </svg>
+                                    <span id="pu-play-label">Tạm dừng quay</span>
+                                </button>
+                                <button id="resetPu239Btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                        <path d="M3 3v5h5"></path>
+                                    </svg>
+                                    <span>Đặt lại ²³⁹Pu</span>
+                                </button>
+                            </div>
+
+                            <!-- Thanh trượt điều chỉnh tốc độ quay -->
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <label for="puSpeedSlider" class="font-medium">Tốc độ quay:</label>
+                                <input id="puSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-radiant cursor-pointer">
+                                <span id="puSpeedText" class="font-mono text-radiant-bright w-8">1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút kích hoạt mô phỏng Phân rã Alpha (239Pu -> 235U + α ~5.16 MeV) -->
+                        <button id="emitPuAlphaBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-radiant-bright via-radiant-indigo to-energy-cyan hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_22px_rgba(168,85,247,0.35)]">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>Phân rã Alpha (²³⁹Pu → ²³⁵U + α ~5.16 MeV)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân & 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-radiant-bright to-energy-glow"></span>
+                                <span id="pu-nucleus-heading">Hạt nhân ²³⁹Pu</span>
+                            </h3>
+                            <span id="pu-nucleus-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35">Z = 94 • A = 239</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div id="pu-proton-val" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">94</div>
+                                <div id="pu-proton-sub" class="text-[11px] text-slate-500">Điện tích hạt nhân +94</div>
+                            </div>
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div id="pu-neutron-val" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">145</div>
+                                <div id="pu-neutron-sub" class="text-[11px] text-slate-500">Số khối A = 239</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">7 Lớp Vỏ Electron (2, 8, 18, 32, 24, 8, 2)</h3>
+                            <span class="text-xs text-slate-400">Nhấp chọn lớp</span>
+                        </div>
+                        <div id="pu-shell-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+
+                        <!-- Thông tin chi tiết phân lớp, số electron & tính đa hóa trị -->
+                        <div id="pu-shell-info" class="mt-4 p-3.5 rounded-xl bg-obsidian/90 border border-radiant-bright/30 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-radiant-bright block mb-1">Lớp 7 (Lớp Q • Hóa trị ngoài cùng 7s²) — 2 electron (7s², kết hợp phân lớp 5f⁶):</strong>
+                            Cấu hình <span class="font-mono text-radiant-bright">[Rn] 5f⁶ 7s²</span> cho thấy các electron lớp ngoài <span class="font-mono text-energy-glow">7s²</span> và các electron <span class="font-mono text-energy-cyan">5f⁶</span> nằm ở vùng năng lượng sát nhau, cho phép Plutoni hình thành nhiều trạng thái oxy hóa <strong class="text-white font-mono">+3, +4, +5, +6</strong> trong hợp chất và dung dịch.
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú phân rã alpha ~5.16 MeV -> 235U -->
+                    <div id="pu-decay-note" class="glass-panel rounded-2xl p-4 border-radiant-bright/30 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-radiant-bright block mb-1">Phân rã Alpha của ²³⁹Pu (~5.16 MeV):</strong>
+                        Hạt nhân <span class="font-mono text-white">²³⁹Pu</span> phát ra hạt alpha (<span class="font-mono text-energy-cyan">⁴He²⁺</span>, năng lượng phân rã chính ~5.16 MeV) và chuyển hóa thành hạt nhân con <strong class="text-energy-glow font-mono">²³⁵U</strong> (<span class="font-mono text-slate-200">92 proton, 143 neutron</span>).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Tính chất, Ứng dụng, Bảng đối chiếu & An toàn (#properties) -->
+    <section id="properties" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Thù hình • Hóa trị • Năng lượng • An toàn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất, Ứng Dụng, Bảng Đối Chiếu &amp; An Toàn</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Tổng hợp 4 thẻ nội dung chuyên sâu về Plutoni (94 Pu), bảng đối chiếu với Urani (92 U) và Americi (95 Am), cùng hướng dẫn an toàn phóng xạ, hóa chất và kiểm soát hạt nhân.
+                </p>
+            </div>
+
+            <!-- 4 Thẻ nội dung trọng tâm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-radiant-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-radiant/15 border border-radiant/35 flex items-center justify-center text-radiant-bright mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"></ellipse>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"></ellipse>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Đa Thù Hình &amp; Tính Chất Kim Loại</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Plutoni sở hữu <strong class="text-radiant-bright">6 thù hình rắn (<span class="font-mono">α, β, γ, δ, δ', ε</span>)</strong> từ nhiệt độ thường đến điểm nóng chảy <span class="font-mono text-energy-cyan">~640 °C</span>, với pha <span class="font-mono text-energy-glow">α</span> (đơn tà, ~19.84 g/cm³) có mật độ cao nhưng giòn, còn pha <span class="font-mono text-white">δ</span> (lập phương tâm mặt FCC) kém đặc hơn và có thể giãn nở âm khi gia nhiệt. Kim loại có <strong class="text-slate-200">độ dẫn điện và dẫn nhiệt thấp hơn nhiều kim loại thông thường</strong>, dễ bị oxy hóa và có thể <strong class="text-amber-300">tự bốc cháy ở dạng bột mịn hoặc phoi bào nhỏ</strong>.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-energy-glow/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-energy/15 border border-energy/35 flex items-center justify-center text-energy-glow mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3h6"></path>
+                            <path d="M10 9V3"></path>
+                            <path d="M14 9V3"></path>
+                            <path d="M6.2 18.4 10 9h4l3.8 9.4A2 2 0 0 1 15.95 21H8.05a2 2 0 0 1-1.85-2.6Z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Hóa Học Đa Hóa Trị &amp; Phức Chất</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Trong dung dịch, Plutoni thể hiện các trạng thái oxy hóa đặc trưng với sắc thái khác biệt: <strong class="text-energy-glow font-mono">+3</strong> (xanh lam nhạt / tím nhạt tùy môi trường), <strong class="text-radiant-bright font-mono">+4</strong> (nâu / vàng lục, tạo phức bền trong môi trường axit nitrit), <strong class="text-slate-200 font-mono">+5</strong> (dạng <span class="font-mono text-energy-cyan">PuO₂⁺</span> tương đối kém bền trong nhiều điều kiện axit và dễ dị phân), và <strong class="text-energy-cyan font-mono">+6</strong> (dạng plutonyl <span class="font-mono text-white">PuO₂²⁺</span> mang sắc cam / hồng nhạt).
+                    </p>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-energy-cyan/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-energy-cyan/15 border border-energy-cyan/35 flex items-center justify-center text-energy-cyan mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Nhiên Liệu Hạt Nhân &amp; Nguồn Nhiệt ²³⁸Pu</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Đồng vị <strong class="text-radiant-bright font-mono">²³⁹Pu</strong> được sử dụng trong <strong class="text-white">nhiên liệu oxit hỗn hợp MOX</strong> (<span class="font-mono text-energy-glow">(U,Pu)O₂</span>) và <strong class="text-white">lò phản ứng neutron nhanh</strong>. Trong khi đó, <strong class="text-energy-cyan font-mono">²³⁸Pu</strong> (T₁/₂ ≈ 87.7 năm) tỏa nhiệt ổn định nhờ phân rã alpha (<span class="font-mono text-slate-200">~0.56 W/g</span>) mà không dựa vào phân hạch dây chuyền, nên là nguồn nhiệt lý tưởng cho <strong class="text-white">pin đồng vị phóng xạ RTG</strong> cấp điện và nhiệt cho tàu thăm dò vũ trụ xa Mặt Trời.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-amber-400/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">4. Thách Thức Lưu Trữ &amp; Hạt Nhân</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Quản lý Plutoni đặt ra yêu cầu cao về <strong class="text-radiant-bright">kiểm soát tới hạn</strong> (tránh tích tụ khối lượng, hình học hoặc chất làm chậm neutron vượt ngưỡng tới hạn đối với đồng vị phân hạch như <span class="font-mono text-white">²³⁹Pu</span>), theo dõi phổ đồng vị (như <span class="font-mono text-energy-glow">²⁴⁰Pu</span> có tốc độ phân hạch tự phát cao), và kiểm soát biến dạng thù hình / tự chiếu xạ trong lưu trữ dài hạn.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh giữa Plutoni (Pu - 94), Urani (U - 92) và Americi (Am - 95) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Bảng đối chiếu nguyên tố</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Plutoni (Pu - 94), Urani (U - 92) &amp; Americi (Am - 95)</h3>
+                </div>
+
+                <div class="overflow-x-auto glass-panel rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-obsidian/85 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-radiant-bright font-bold bg-radiant/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-radiant/20 border border-radiant/40 font-mono">94 Pu</span>
+                                        Plutoni
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-energy-glow font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-energy/20 border border-energy/40 font-mono">92 U</span>
+                                        Urani
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-energy-cyan font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-energy-cyan/20 border border-energy-cyan/40 font-mono">95 Am</span>
+                                        Americi
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Số hiệu nguyên tử</td>
+                                <td class="py-3.5 px-5 font-mono font-bold text-radiant-bright bg-radiant/5">Z = 94</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 92</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 95</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu hình electron</td>
+                                <td class="py-3.5 px-5 font-mono text-radiant-bright font-semibold bg-radiant/5">[Rn] 5f⁶ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Rn] 5f³ 6d¹ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Rn] 5f⁷ 7s²</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Đồng vị chính &amp; Chu kỳ bán rã</td>
+                                <td class="py-3.5 px-5 text-radiant-bright font-semibold bg-radiant/5"><span class="font-mono">²³⁹Pu</span> (T₁/₂ ≈ 24,110 năm, phân rã α); <span class="font-mono">²³⁸Pu</span> (~87.7 năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono">²³⁸U</span> (~4.47 × 10⁹ năm); <span class="font-mono">²³⁵U</span> (~7.04 × 10⁸ năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono">²⁴³Am</span> (~7,370 năm); <span class="font-mono">²⁴¹Am</span> (~432.2 năm)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Trạng thái oxy hóa phổ biến</td>
+                                <td class="py-3.5 px-5 text-white bg-radiant/5">+3, +4, +5, +6 (PuO₂²⁺)</td>
+                                <td class="py-3.5 px-5 text-slate-300">+3, +4, +5, +6 (UO₂²⁺, U⁴⁺)</td>
+                                <td class="py-3.5 px-5 text-slate-300">+3 (chủ đạo trong dung dịch), +4, +5, +6</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Vai trò chính</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-radiant/5">Nhiên liệu MOX / lò nhanh (<span class="font-mono">²³⁹Pu</span>); nguồn nhiệt RTG (<span class="font-mono">²³⁸Pu</span>)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Nhiên liệu phân hạch chính (<span class="font-mono">²³⁵U</span>) &amp; đồng vị mẹ (<span class="font-mono">²³⁸U</span>)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Đầu báo khói ion hóa (<span class="font-mono">²⁴¹Am</span>) &amp; nghiên cứu hóa học actini</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Khung An toàn phóng xạ, Hóa chất & Kiểm soát hạt nhân -->
+            <div class="bg-gradient-to-r from-red-950/50 via-slate-900 to-obsidian border border-red-500/35 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="text-xl font-bold text-white">An Toàn Phóng Xạ, Hóa Chất &amp; Kiểm Soát Hạt Nhân</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Plutoni tiềm ẩn mối nguy rất cao về <strong class="text-radiant-bright">độc tính phóng xạ nội</strong> khi xâm nhập qua đường hô hấp (hít bụi/sol khí), đường tiêu hóa hoặc vết thương hở do phát xạ alpha năng lượng cao (cùng bức xạ gamma/neutron đi kèm tùy đồng vị và sản phẩm phân rã), <strong class="text-amber-300">độc tính hóa học của kim loại nặng actini</strong> và <strong class="text-energy-glow">tính tự bốc cháy (pyrophoricity)</strong> của bột mịn hoặc phoi bào nhỏ trong không khí/độ ẩm, cũng như nguy cơ <strong class="text-white">tới hạn hạt nhân và nhiễm bẩn</strong> nếu không tuân thủ nghiêm ngặt giới hạn khối lượng, hình học và hệ thống ngăn chặn. Mọi thao tác thực tế với Plutoni chỉ được phép thực hiện trong <strong class="text-white">hộp găng tay kín khí (glovebox) và cơ sở hạt nhân đạt chuẩn</strong> theo quy định pháp luật. <em class="text-slate-400">Lưu ý: Các mô phỏng tương tác trên trang web này chỉ phục vụ mục đích giáo dục.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Phòng thí nghiệm ảo 2D (#lab) với 2 chế độ chuyển đổi -->
+    <section id="lab" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-radiant/12 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm mô phỏng 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Plutoni</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Chuyển đổi giữa chế độ <strong class="text-white">Phân rã &amp; Hoạt độ ²³⁹Pu</strong> (<span class="font-mono text-radiant-bright">T₁/₂ ≈ 24,110 năm</span>) và chế độ <strong class="text-white">Thù hình, Hóa trị &amp; Nhiên liệu</strong>.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass-panel self-start lg:self-auto gap-1">
+                    <button id="labModeDecayPuBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant-bright to-energy-cyan text-slate-950 shadow-md transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Phân rã &amp; Hoạt độ ²³⁹Pu</span>
+                    </button>
+                    <button id="labModeChemPuBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <span>Thù hình, Hóa trị &amp; Nhiên liệu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHÂN RÃ & HOẠT ĐỘ 239Pu -->
+            <div id="lab-panel-pu-decay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas buồng phân rã 2D trực tiếp -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="pu-decay-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="puDecayCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 pointer-events-none">
+                            <span class="inline-flex items-center gap-1.5 text-radiant-bright font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-radiant-bright"></span> ²³⁹Pu còn lại
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-energy-glow font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-energy-glow"></span> Hạt nhân con ²³⁵U tích lũy
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Thanh trượt 0 đến 4 chu kỳ bán rã (0 đến 96,440 năm) -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                            <label for="puTimeSlider" class="font-semibold text-slate-200">
+                                Thời gian (0 – 4 T₁/₂ · 0 – 96,440 năm, T₁/₂ ≈ 24,110 năm):
+                            </label>
+                            <span id="puTimeReadout" class="font-mono font-bold text-radiant-bright">24,110 năm (1.00 T₁/₂)</span>
+                        </div>
+                        <input id="puTimeSlider" type="range" min="0" max="4" step="0.05" value="1" class="w-full accent-radiant cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                            <span>0 T₁/₂ (0 năm)</span>
+                            <span>1 T₁/₂ (24,110n)</span>
+                            <span>2 T₁/₂ (48,220n)</span>
+                            <span>3 T₁/₂ (72,330n)</span>
+                            <span>4 T₁/₂ (96,440n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: % 239Pu còn lại, % 235U tích lũy, chu kỳ bán rã đã trôi qua, năm đã trôi qua & thanh tiến trình 2D -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-radiant/15 border border-radiant/35 text-radiant-bright text-xs font-mono font-bold">
+                            ²³⁹Pu (T₁/₂ ≈ 24,110 NĂM) → ²³⁵U + α
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Phân Rã <sup>239</sup>Pu Còn Lại, Hạt Nhân Con <sup>235</sup>U &amp; Hoạt Độ</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-radiant-bright/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²³⁹Pu còn lại</div>
+                                <div id="pu-rem-pct" class="text-2xl font-mono font-bold text-radiant-bright mt-1">50.0%</div>
+                                <div id="pu-elapsed-cycles" class="text-[11px] text-slate-500 mt-0.5">Đã trôi qua: 1.00 T₁/₂</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-energy-glow/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²³⁵U tích lũy</div>
+                                <div id="pu-u235-pct" class="text-2xl font-mono font-bold text-energy-glow mt-1">50.0%</div>
+                                <div id="pu-elapsed-years" class="text-[11px] text-slate-500 mt-0.5">Thời gian: 24,110 năm</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/90 border border-energy-cyan/30 rounded-2xl p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs text-slate-400">Hoạt độ tương đối của ²³⁹Pu (A / A₀)</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Hoạt độ riêng ban đầu ²³⁹Pu ≈ 2.3 GBq/g</div>
+                            </div>
+                            <div id="pu-rel-act" class="text-2xl font-mono font-bold text-energy-cyan">50.0%</div>
+                        </div>
+
+                        <!-- Thanh tiến trình 2D trực quan -->
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-radiant-bright font-semibold">²³⁹Pu còn lại / Hoạt độ tương đối</span>
+                                    <span id="pu-bar-rem-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="pu-bar-rem" class="h-full bg-gradient-to-r from-radiant to-radiant-bright transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-energy-glow font-semibold">Hạt nhân con ²³⁵U tích lũy</span>
+                                    <span id="pu-bar-u-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="pu-bar-u" class="h-full bg-gradient-to-r from-energy to-energy-cyan transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: THÙ HÌNH, HÓA TRỊ & NHIÊN LIỆU -->
+            <div id="lab-panel-pu-chem" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas 2D mô phỏng 3 kịch bản -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="pu-chem-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="puChemCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Kịch bản đang chọn: <strong id="pu-chem-badge" class="text-radiant-bright font-mono">6 thù hình &amp; mật độ (α → ε)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Nút chọn kịch bản -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Chọn kịch bản mô phỏng 2D:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button id="puScenAllotropeBtn" type="button" class="px-3 py-2.5 rounded-xl border border-radiant-bright bg-radiant/20 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <span>6 thù hình &amp; mật độ (α → ε)</span>
+                            </button>
+                            <button id="puScenOxidationBtn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <span>Trạng thái oxy hóa (+3 → +6)</span>
+                            </button>
+                            <button id="puScenMoxBtn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <span>Nhiên liệu MOX &amp; ²³⁸Pu nhiệt</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Giải thích khoa học chi tiết -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-energy/15 border border-energy/35 text-energy-glow text-xs font-mono font-bold">
+                            THÙ HÌNH • HÓA TRỊ • NHIÊN LIỆU HẠT NHÂN • 2D
+                        </div>
+
+                        <h3 id="pu-chem-title" class="text-xl font-bold text-white">6 Thù Hình Tinh Thể Rắn (α → ε) &amp; Biến Đổi Mật Độ</h3>
+
+                        <div id="pu-chem-formula" class="font-mono text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-radiant-bright/30 text-radiant-bright">
+                            α (đơn tà, ~19.84 g/cm³) → β → γ → δ (FCC, ~15.92 g/cm³) → δ' → ε (BCC)
+                        </div>
+
+                        <p id="pu-chem-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Plutoni có tới <strong class="text-radiant-bright">6 thù hình rắn</strong> (<span class="font-mono text-white">α, β, γ, δ, δ', ε</span>) trước khi nóng chảy ở ~640 °C. Sự chuyển pha giữa pha <span class="font-mono text-energy-glow">α</span> đặc và pha <span class="font-mono text-energy-cyan">δ</span> ít đặc hơn (cùng sự co thể tích ở một số bước chuyển pha như <span class="font-mono">δ → δ' → ε</span>) khiến luyện kim Plutoni rất nhạy cảm với nhiệt độ và hợp kim ổn định pha.
+                        </p>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-energy-cyan block mb-1">Ghi chú mô phỏng giáo dục:</strong>
+                            Trực quan hóa 2D minh họa nguyên lý thù hình, hóa trị dung dịch và ứng dụng hạt nhân của Plutoni; mọi công tác thực hành đều thuộc phạm vi cơ sở hạt nhân chuyên dụng.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer gọn gàng bằng tiếng Việt -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-radiant/15 border border-radiant-bright/40 font-mono font-bold text-radiant-bright text-xs">94 Pu</span>
+                <span>Trang thông tin khoa học trực quan về nguyên tố Plutoni</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Tài liệu giáo dục STEM • Mô phỏng 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 mô phỏng HTML5 Canvas -->
+    <script>
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. MÔ PHỎNG NGUYÊN TỬ BOHR 2D (239Pu) & PHÂN RÃ ALPHA (~5.16 MeV)
+        // =========================================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        // 7 lớp vỏ của nguyên tử Pu (Z = 94): 2, 8, 18, 32, 24, 8, 2 (cấu hình [Rn] 5f6 7s2)
+        const puShells = [
+            {
+                id: 0,
+                label: 'Lớp 1 (K)',
+                electrons: 2,
+                subshell: '1s²',
+                color: '#22d3ee',
+                speed: 1.65,
+                role: 'Lớp vỏ trong cùng gồm 2 electron 1s² chịu lực hút hạt nhân mạnh nhất (+94).'
+            },
+            {
+                id: 1,
+                label: 'Lớp 2 (L)',
+                electrons: 8,
+                subshell: '2s² 2p⁶',
+                color: '#38bdf8',
+                speed: -1.25,
+                role: 'Lớp vỏ bão hòa 8 electron (2s² 2p⁶), che chắn một phần điện tích hạt nhân cho các lớp vỏ phía ngoài.'
+            },
+            {
+                id: 2,
+                label: 'Lớp 3 (M)',
+                electrons: 18,
+                subshell: '3s² 3p⁶ 3d¹⁰',
+                color: '#818cf8',
+                speed: 0.98,
+                role: 'Lớp vỏ 18 electron hoàn chỉnh phân lớp 3d¹⁰ nằm sâu trong vùng lõi của nguyên tử nặng.'
+            },
+            {
+                id: 3,
+                label: 'Lớp 4 (N)',
+                electrons: 32,
+                subshell: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',
+                color: '#34d399',
+                speed: -0.78,
+                role: 'Lớp vỏ chứa đủ 32 electron (bao gồm phân lớp 4f¹⁴), tạo phần lõi ổn định sâu bên trong.'
+            },
+            {
+                id: 4,
+                label: 'Lớp 5 (O • 5f⁶)',
+                electrons: 24,
+                subshell: '5s² 5p⁶ 5d¹⁰ 5f⁶',
+                color: '#c084fc',
+                speed: 0.62,
+                role: 'Lớp vỏ thứ 5 có 24 electron (gồm 6 electron phân lớp 5f⁶); các electron 5f nằm gần mức năng lượng của 7s, góp phần tạo nên tính đa hóa trị +3, +4, +5, +6.'
+            },
+            {
+                id: 5,
+                label: 'Lớp 6 (P)',
+                electrons: 8,
+                subshell: '6s² 6p⁶',
+                color: '#a855f7',
+                speed: -0.48,
+                role: 'Lớp vỏ thứ 6 gồm 8 electron (6s² 6p⁶), nằm giữa vùng lõi 5f⁶ và lớp hóa trị ngoài cùng 7s².'
+            },
+            {
+                id: 6,
+                label: 'Lớp 7 (Q • Hóa trị 7s²)',
+                electrons: 2,
+                subshell: '7s² (cùng phân lớp 5f⁶)',
+                color: '#7dd3fc',
+                speed: 0.36,
+                role: 'Cấu hình [Rn] 5f⁶ 7s² cho thấy các electron lớp ngoài 7s² và các electron 5f⁶ nằm ở vùng năng lượng sát nhau, cho phép Plutoni hình thành nhiều trạng thái oxy hóa +3, +4, +5, +6 trong hợp chất và dung dịch.'
+            }
+        ];
+
+        let isPuPlaying = true;
+        let puSpeed = 1.0;
+        let selectedPuShell = 6;
+        let lastPuAtomTs = 0;
+        let puShellAngles = puShells.map((_, i) => i * 0.78);
+
+        let isPuDecayedToU235 = false;
+        let puAlphaParticle = null; // { x, y, vx, vy, trail: [] }
+        let puDecayWave = { radius: 0, alpha: 0 };
+
+        // 64 nucleon đại diện trong hạt nhân
+        const puNucleons = [];
+        for (let i = 0; i < 64; i++) {
+            const r = Math.sqrt(i / 64) * 15;
+            const theta = i * 2.39996;
+            puNucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 25
+            });
+        }
+
+        const puShellGridEl = document.getElementById('pu-shell-grid');
+        const puShellInfoEl = document.getElementById('pu-shell-info');
+        const puAtomTitleEl = document.getElementById('pu-atom-title');
+        const puAtomSubEl = document.getElementById('pu-atom-sub');
+        const puNucleusHeadingEl = document.getElementById('pu-nucleus-heading');
+        const puNucleusBadgeEl = document.getElementById('pu-nucleus-badge');
+        const puProtonValEl = document.getElementById('pu-proton-val');
+        const puProtonSubEl = document.getElementById('pu-proton-sub');
+        const puNeutronValEl = document.getElementById('pu-neutron-val');
+        const puNeutronSubEl = document.getElementById('pu-neutron-sub');
+        const puDecayNoteEl = document.getElementById('pu-decay-note');
+
+        function renderPuShellGrid() {
+            puShellGridEl.innerHTML = '';
+            puShells.forEach((shell, idx) => {
+                const isSel = selectedPuShell === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-2 rounded-xl border text-left transition-all ${
+                    isSel
+                        ? 'bg-slate-800 border-radiant-bright shadow-md'
+                        : 'bg-obsidian/80 hover:bg-slate-900 border-slate-800'
+                }`;
+                const shortName = `Lớp ${idx + 1}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 6px ${shell.color}"></span>
+                        <span class="text-[11px] font-bold text-white truncate">${shortName}</span>
+                    </div>
+                    <div class="font-mono text-xs text-energy-glow mt-1">${shell.electrons} e⁻</div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedPuShell = idx;
+                    renderPuShellGrid();
+                    puShellInfoEl.innerHTML = `<strong class="text-radiant-bright block mb-1">${shell.label} — ${shell.electrons} electron (<span class="font-mono">${shell.subshell}</span>):</strong>${shell.role}`;
+                });
+                puShellGridEl.appendChild(btn);
+            });
+        }
+
+        function syncPuNucleusUI() {
+            if (!isPuDecayedToU235) {
+                puNucleusHeadingEl.textContent = 'Hạt nhân ²³⁹Pu';
+                puNucleusBadgeEl.textContent = 'Z = 94 • A = 239';
+                puNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35';
+                puProtonValEl.textContent = '94';
+                puProtonSubEl.textContent = 'Điện tích hạt nhân +94';
+                puNeutronValEl.textContent = '145';
+                puNeutronSubEl.textContent = 'Số khối A = 239';
+                puAtomTitleEl.textContent = 'Hạt nhân ²³⁹Pu (94 p⁺, 145 n⁰) • 94 e⁻';
+                puAtomSubEl.textContent = '7 lớp vỏ: 2, 8, 18, 32, 24, 8, 2 • [Rn] 5f⁶ 7s²';
+                puDecayNoteEl.innerHTML = `<strong class="text-radiant-bright block mb-1">Phân rã Alpha của ²³⁹Pu (~5.16 MeV):</strong>Hạt nhân <span class="font-mono text-white">²³⁹Pu</span> phát ra hạt alpha (<span class="font-mono text-energy-cyan">⁴He²⁺</span>, năng lượng phân rã chính ~5.16 MeV) và chuyển hóa thành hạt nhân con <strong class="text-energy-glow font-mono">²³⁵U</strong> (<span class="font-mono text-slate-200">92 proton, 143 neutron</span>).`;
+            } else {
+                puNucleusHeadingEl.textContent = 'Hạt nhân con ²³⁵U (Sau phân rã α)';
+                puNucleusBadgeEl.textContent = 'Z = 92 • A = 235';
+                puNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-energy/20 text-energy-glow border border-energy-glow/50';
+                puProtonValEl.textContent = '92';
+                puProtonSubEl.textContent = 'Giảm 2 proton (theo hạt α)';
+                puNeutronValEl.textContent = '143';
+                puNeutronSubEl.textContent = 'Giảm 2 neutron (số khối A = 235)';
+                puAtomTitleEl.textContent = 'Hạt nhân con ²³⁵U (92 p⁺, 143 n⁰) + Hạt α (~5.16 MeV)';
+                puAtomSubEl.textContent = '²³⁹Pu → ²³⁵U + α ~5.16 MeV • Chuyển sang ²³⁵U';
+                puDecayNoteEl.innerHTML = `<strong class="text-energy-glow block mb-1">Đã chuyển sang ²³⁵U (92 proton, 143 neutron):</strong>Hạt alpha (<span class="font-mono text-energy-cyan">⁴He²⁺</span>, ~5.16 MeV) bứt ra mang theo 2 proton và 2 neutron, biến đổi <span class="font-mono text-white">²³⁹Pu</span> thành hạt nhân con <strong class="text-radiant-bright font-mono">²³⁵U</strong>. Nhấp <em>Đặt lại ²³⁹Pu</em> để quay về trạng thái ban đầu.`;
+            }
+        }
+
+        document.getElementById('emitPuAlphaBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const angle = -0.58;
+            const speed = 245;
+
+            isPuDecayedToU235 = true;
+            puAlphaParticle = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                trail: []
+            };
+            puDecayWave = { radius: 18, alpha: 0.95 };
+            syncPuNucleusUI();
+        });
+
+        document.getElementById('resetPu239Btn').addEventListener('click', () => {
+            isPuDecayedToU235 = false;
+            puAlphaParticle = null;
+            puDecayWave = { radius: 0, alpha: 0 };
+            syncPuNucleusUI();
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastPuAtomTs) lastPuAtomTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastPuAtomTs) / 1000);
+            lastPuAtomTs = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (puShells.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Trục tọa độ nền
+            atomCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isPuPlaying) {
+                puShells.forEach((s, i) => {
+                    puShellAngles[i] += s.speed * puSpeed * dt;
+                });
+            }
+
+            // Sóng lan tỏa phân rã alpha
+            if (puDecayWave.alpha > 0) {
+                puDecayWave.radius += dt * 195;
+                puDecayWave.alpha = Math.max(0, puDecayWave.alpha - dt * 0.75);
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, puDecayWave.radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(192, 132, 252, ${puDecayWave.alpha})`;
+                atomCtx.lineWidth = 3.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 7 lớp vỏ & các electron
+            puShells.forEach((shell, idx) => {
+                const r = innerStart + idx * ringStep;
+                const isSel = selectedPuShell === idx;
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isSel ? shell.color : 'rgba(148, 163, 184, 0.22)';
+                atomCtx.lineWidth = isSel ? 2.2 : 1.1;
+                atomCtx.stroke();
+
+                const eRadius = (idx === 4 || idx === 6) ? 3.9 : (shell.electrons > 20 ? 2.3 : 2.9);
+                for (let e = 0; e < shell.electrons; e++) {
+                    const theta = puShellAngles[idx] + (e * Math.PI * 2) / shell.electrons;
+                    const ex = cx + Math.cos(theta) * r;
+                    const ey = cy + Math.sin(theta) * r;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, isSel ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    atomCtx.fillStyle = shell.color;
+                    atomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGrad = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+            nucGrad.addColorStop(0, isPuDecayedToU235 ? 'rgba(56, 189, 248, 0.65)' : 'rgba(192, 132, 252, 0.65)');
+            nucGrad.addColorStop(0.6, 'rgba(129, 140, 248, 0.22)');
+            nucGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGrad;
+            atomCtx.fill();
+
+            // Vẽ nucleon
+            puNucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.85, cy + n.y * 0.85, 2.8, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                atomCtx.fill();
+            });
+
+            // Nhãn hạt nhân
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(isPuDecayedToU235 ? '²³⁵U' : '²³⁹Pu', cx, cy);
+
+            // Vẽ hạt alpha bứt ra kèm vệt
+            if (puAlphaParticle) {
+                puAlphaParticle.trail.push({ x: puAlphaParticle.x, y: puAlphaParticle.y });
+                if (puAlphaParticle.trail.length > 26) puAlphaParticle.trail.shift();
+
+                puAlphaParticle.x += puAlphaParticle.vx * dt;
+                puAlphaParticle.y += puAlphaParticle.vy * dt;
+
+                for (let t = 0; t < puAlphaParticle.trail.length; t++) {
+                    const pt = puAlphaParticle.trail[t];
+                    const ratio = (t + 1) / puAlphaParticle.trail.length;
+                    atomCtx.beginPath();
+                    atomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    atomCtx.fillStyle = `rgba(34, 211, 238, ${ratio * 0.6})`;
+                    atomCtx.fill();
+                }
+
+                const ax = puAlphaParticle.x;
+                const ay = puAlphaParticle.y;
+                const alphaDots = [
+                    { dx: -3.5, dy: -3.5, p: true },
+                    { dx: 3.5,  dy: 3.5,  p: true },
+                    { dx: 3.5,  dy: -3.5, p: false },
+                    { dx: -3.5, dy: 3.5,  p: false }
+                ];
+                alphaDots.forEach(o => {
+                    atomCtx.beginPath();
+                    atomCtx.arc(ax + o.dx, ay + o.dy, 3.2, 0, Math.PI * 2);
+                    atomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                    atomCtx.fill();
+                });
+
+                atomCtx.fillStyle = '#22d3ee';
+                atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                atomCtx.textAlign = 'left';
+                atomCtx.fillText('α (~5.16 MeV)', Math.min(width - 105, ax + 10), Math.max(20, ay - 8));
+
+                if (ax > width + 30 || ay < -30 || ax < -30 || ay > height + 30) {
+                    puAlphaParticle.x = cx;
+                    puAlphaParticle.y = cy;
+                    puAlphaParticle.trail = [];
+                }
+            }
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Nhấp chọn lớp vỏ trực tiếp trên canvas
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (puShells.length - 1);
+
+            let closest = -1;
+            let minDiff = 16;
+            puShells.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
+                }
+            });
+
+            if (closest !== -1) {
+                selectedPuShell = closest;
+                renderPuShellGrid();
+                const s = puShells[closest];
+                puShellInfoEl.innerHTML = `<strong class="text-radiant-bright block mb-1">${s.label} — ${s.electrons} electron (<span class="font-mono">${s.subshell}</span>):</strong>${s.role}`;
+            }
+        });
+
+        const togglePuAtomBtn = document.getElementById('togglePuAtomBtn');
+        const puPlayLabelEl = document.getElementById('pu-play-label');
+        const puSpeedSlider = document.getElementById('puSpeedSlider');
+        const puSpeedText = document.getElementById('puSpeedText');
+
+        togglePuAtomBtn.addEventListener('click', () => {
+            isPuPlaying = !isPuPlaying;
+            puPlayLabelEl.textContent = isPuPlaying ? 'Tạm dừng quay' : 'Tiếp tục quay';
+        });
+
+        puSpeedSlider.addEventListener('input', (e) => {
+            puSpeed = parseFloat(e.target.value);
+            puSpeedText.textContent = puSpeed.toFixed(1) + 'x';
+        });
+
+        // =========================================================================
+        // 2. PHÒNG THÍ NGHIỆM ẢO 2D (#lab) — CHUYỂN ĐỔI 2 CHẾ ĐỘ
+        // =========================================================================
+        const labModeDecayPuBtn = document.getElementById('labModeDecayPuBtn');
+        const labModeChemPuBtn = document.getElementById('labModeChemPuBtn');
+        const labPanelPuDecay = document.getElementById('lab-panel-pu-decay');
+        const labPanelPuChem = document.getElementById('lab-panel-pu-chem');
+
+        labModeDecayPuBtn.addEventListener('click', () => {
+            labPanelPuDecay.classList.remove('hidden');
+            labPanelPuChem.classList.add('hidden');
+            labModeDecayPuBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant-bright to-energy-cyan text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeChemPuBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizePuDecayCanvas();
+        });
+
+        labModeChemPuBtn.addEventListener('click', () => {
+            labPanelPuChem.classList.remove('hidden');
+            labPanelPuDecay.classList.add('hidden');
+            labModeChemPuBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant-bright to-energy-cyan text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeDecayPuBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizePuChemCanvas();
+        });
+
+        // --- Chế độ 1: Phân rã & Hoạt độ 239Pu (T1/2 ≈ 24,110 năm, 0–4 T1/2 -> 0–96,440 năm) ---
+        const puDecayCanvas = document.getElementById('puDecayCanvas');
+        const puDecayCtx = puDecayCanvas.getContext('2d');
+        const puDecayCanvasBox = document.getElementById('pu-decay-canvas-box');
+        const puTimeSlider = document.getElementById('puTimeSlider');
+        const puTimeReadout = document.getElementById('puTimeReadout');
+        const puRemPctEl = document.getElementById('pu-rem-pct');
+        const puElapsedCyclesEl = document.getElementById('pu-elapsed-cycles');
+        const puU235PctEl = document.getElementById('pu-u235-pct');
+        const puElapsedYearsEl = document.getElementById('pu-elapsed-years');
+        const puRelActEl = document.getElementById('pu-rel-act');
+        const puBarRemLabel = document.getElementById('pu-bar-rem-label');
+        const puBarULabel = document.getElementById('pu-bar-u-label');
+        const puBarRem = document.getElementById('pu-bar-rem');
+        const puBarU = document.getElementById('pu-bar-u');
+
+        const T_HALF_PU239_YEARS = 24110;
+        const puSampleNodes = [];
+        for (let i = 0; i < 120; i++) {
+            puSampleNodes.push({
+                nx: ((i % 15) + 0.5) / 15,
+                ny: (Math.floor(i / 15) + 0.5) / 8,
+                threshold: (i + 0.5) / 120
+            });
+        }
+
+        function updatePuDecaySim() {
+            const cycles = parseFloat(puTimeSlider.value);
+            const years = Math.round(cycles * T_HALF_PU239_YEARS);
+            const remFrac = Math.pow(0.5, cycles);
+            const u235Frac = 1 - remFrac;
+            const remStr = `${(remFrac * 100).toFixed(1)}%`;
+            const u235Str = `${(u235Frac * 100).toFixed(1)}%`;
+
+            puTimeReadout.textContent = `${years.toLocaleString('vi-VN')} năm (${cycles.toFixed(2)} T₁/₂)`;
+            puRemPctEl.textContent = remStr;
+            puElapsedCyclesEl.textContent = `Đã trôi qua: ${cycles.toFixed(2)} T₁/₂`;
+            puU235PctEl.textContent = u235Str;
+            puElapsedYearsEl.textContent = `Thời gian: ${years.toLocaleString('vi-VN')} năm`;
+            puRelActEl.textContent = remStr;
+
+            puBarRemLabel.textContent = remStr;
+            puBarULabel.textContent = u235Str;
+            puBarRem.style.width = remStr;
+            puBarU.style.width = u235Str;
+
+            renderPuDecayCanvas(u235Frac);
+        }
+
+        function resizePuDecayCanvas() {
+            const rect = puDecayCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            puDecayCanvas.width = rect.width * dpr;
+            puDecayCanvas.height = rect.height * dpr;
+            puDecayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updatePuDecaySim();
+        }
+
+        function renderPuDecayCanvas(u235Frac) {
+            const width = puDecayCanvasBox.clientWidth;
+            const height = puDecayCanvasBox.clientHeight;
+            if (width === 0 || height === 0) return;
+
+            puDecayCtx.clearRect(0, 0, width, height);
+
+            const padX = 34;
+            const padT = 56;
+            const padB = 34;
+            const w = width - padX * 2;
+            const h = height - padT - padB;
+
+            puDecayCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            puDecayCtx.lineWidth = 1.5;
+            puDecayCtx.beginPath();
+            puDecayCtx.roundRect(padX, padT, w, h, 16);
+            puDecayCtx.stroke();
+
+            puSampleNodes.forEach((node, idx) => {
+                const isU235 = node.threshold <= u235Frac;
+                const jx = Math.sin(idx * 21.17) * 5;
+                const jy = Math.cos(idx * 29.53) * 5;
+                const x = padX + node.nx * w + jx;
+                const y = padT + node.ny * h + jy;
+
+                puDecayCtx.beginPath();
+                puDecayCtx.arc(x, y, 5.2, 0, Math.PI * 2);
+                puDecayCtx.fillStyle = isU235 ? '#7dd3fc' : '#c084fc';
+                puDecayCtx.fill();
+            });
+
+            puDecayCtx.fillStyle = '#94a3b8';
+            puDecayCtx.font = '11px "Inter", sans-serif';
+            puDecayCtx.textAlign = 'center';
+            puDecayCtx.fillText('120 hạt nhân đại diện (Tím: ²³⁹Pu còn lại • Xanh lam nhạt: Hạt nhân con ²³⁵U tích lũy)', width / 2, height - 12);
+        }
+
+        puTimeSlider.addEventListener('input', updatePuDecaySim);
+
+        // --- Chế độ 2: Thù hình, Hóa trị & Nhiên liệu ---
+        const puChemCanvas = document.getElementById('puChemCanvas');
+        const puChemCtx = puChemCanvas.getContext('2d');
+        const puChemCanvasBox = document.getElementById('pu-chem-canvas-box');
+        const puScenAllotropeBtn = document.getElementById('puScenAllotropeBtn');
+        const puScenOxidationBtn = document.getElementById('puScenOxidationBtn');
+        const puScenMoxBtn = document.getElementById('puScenMoxBtn');
+        const puChemBadgeEl = document.getElementById('pu-chem-badge');
+        const puChemTitleEl = document.getElementById('pu-chem-title');
+        const puChemFormulaEl = document.getElementById('pu-chem-formula');
+        const puChemDescEl = document.getElementById('pu-chem-desc');
+
+        let activePuScen = 'allotrope'; // 'allotrope' | 'oxidation' | 'mox'
+        let lastPuChemTs = 0;
+
+        function setPuScenario(scen) {
+            activePuScen = scen;
+
+            const baseBtn = 'px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-center gap-1.5';
+            puScenAllotropeBtn.className = scen === 'allotrope'
+                ? 'px-3 py-2.5 rounded-xl border border-radiant-bright bg-radiant/20 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5'
+                : baseBtn;
+            puScenOxidationBtn.className = scen === 'oxidation'
+                ? 'px-3 py-2.5 rounded-xl border border-energy-glow bg-energy/20 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5'
+                : baseBtn;
+            puScenMoxBtn.className = scen === 'mox'
+                ? 'px-3 py-2.5 rounded-xl border border-energy-cyan bg-energy-cyan/20 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5'
+                : baseBtn;
+
+            if (scen === 'allotrope') {
+                puChemBadgeEl.textContent = '6 thù hình & mật độ (α → ε)';
+                puChemTitleEl.textContent = '6 Thù Hình Tinh Thể Rắn (α → ε) & Biến Đổi Mật Độ';
+                puChemFormulaEl.textContent = 'α (đơn tà, ~19.84 g/cm³) → β → γ → δ (FCC, ~15.92 g/cm³) → δ\' → ε (BCC)';
+                puChemDescEl.innerHTML = 'Plutoni có tới <strong class="text-radiant-bright">6 thù hình rắn</strong> (<span class="font-mono text-white">α, β, γ, δ, δ\', ε</span>) trước khi nóng chảy ở ~640 °C. Sự chuyển pha giữa pha <span class="font-mono text-energy-glow">α</span> đặc và pha <span class="font-mono text-energy-cyan">δ</span> ít đặc hơn (cùng sự co thể tích ở một số bước chuyển pha như <span class="font-mono">δ → δ\' → ε</span>) khiến luyện kim Plutoni rất nhạy cảm với nhiệt độ và hợp kim ổn định pha.';
+            } else if (scen === 'oxidation') {
+                puChemBadgeEl.textContent = 'Trạng thái oxy hóa (+3 → +6)';
+                puChemTitleEl.textContent = 'Dải Trạng Thái Oxy Hóa (+3, +4, +5, +6) Trong Dung Dịch';
+                puChemFormulaEl.textContent = 'Pu³⁺ (+3) • Pu⁴⁺ (+4) • PuO₂⁺ (+5, dễ dị phân) • PuO₂²⁺ (+6, cam/hồng nhạt)';
+                puChemDescEl.innerHTML = 'Trong môi trường dung dịch, Plutoni có thể tồn tại đồng thời ở nhiều mức oxy hóa: <strong class="text-energy-glow font-mono">+3</strong> (xanh lam nhạt), <strong class="text-radiant-bright font-mono">+4</strong> (nâu / vàng lục, tạo phức bền trong môi trường axit nitrit), <strong class="text-slate-200 font-mono">+5</strong> (<span class="font-mono text-energy-cyan">PuO₂⁺</span> tương đối kém bền và dễ dị phân), và <strong class="text-white font-mono">+6</strong> (<span class="font-mono text-energy-glow">PuO₂²⁺</span> cam / hồng nhạt).';
+            } else {
+                puChemBadgeEl.textContent = 'Nhiên liệu MOX & ²³⁸Pu nhiệt';
+                puChemTitleEl.textContent = 'Nhiên Liệu MOX (²³⁹Pu) & Nguồn Nhiệt Đồng Vị ²³⁸Pu (RTG)';
+                puChemFormulaEl.textContent = 'MOX: (U,Pu)O₂ cho lò phản ứng • ²³⁸Pu (T₁/₂ ≈ 87.7 năm) → ~0.56 W/g cho RTG';
+                puChemDescEl.innerHTML = 'Đồng vị <strong class="text-radiant-bright font-mono">²³⁹Pu</strong> được phối trộn với oxit urani tạo <strong class="text-white">nhiên liệu MOX</strong> hoặc dùng trong lò phản ứng nhanh, trong khi <strong class="text-energy-cyan font-mono">²³⁸Pu</strong> (T₁/₂ ≈ 87.7 năm) cung cấp nhiệt lượng ổn định (~0.56 W/g) nhờ phân rã alpha cho <strong class="text-energy-glow">pin đồng vị phóng xạ RTG</strong> trên tàu vũ trụ.';
+            }
+        }
+
+        puScenAllotropeBtn.addEventListener('click', () => setPuScenario('allotrope'));
+        puScenOxidationBtn.addEventListener('click', () => setPuScenario('oxidation'));
+        puScenMoxBtn.addEventListener('click', () => setPuScenario('mox'));
+
+        function resizePuChemCanvas() {
+            const rect = puChemCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            puChemCanvas.width = rect.width * dpr;
+            puChemCanvas.height = rect.height * dpr;
+            puChemCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawPuChemSimulation(timestamp) {
+            if (!lastPuChemTs) lastPuChemTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastPuChemTs) / 1000);
+            lastPuChemTs = timestamp;
+
+            if (!labPanelPuChem.classList.contains('hidden')) {
+                const width = puChemCanvasBox.clientWidth;
+                const height = puChemCanvasBox.clientHeight;
+                puChemCtx.clearRect(0, 0, width, height);
+
+                const padX = 32;
+                const padT = 56;
+                const padB = 34;
+                const bx = padX + 14;
+                const by = padT + 14;
+                const bw = width - (padX + 14) * 2;
+                const bh = height - padT - padB - 18;
+
+                puChemCtx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+                puChemCtx.lineWidth = 2;
+                puChemCtx.beginPath();
+                puChemCtx.roundRect(bx, by, bw, bh, 16);
+                puChemCtx.stroke();
+
+                const midX = bx + bw / 2;
+                const midY = by + bh / 2;
+
+                if (activePuScen === 'allotrope') {
+                    // 6 thù hình α, β, γ, δ, δ', ε trên thanh trực quan 2D
+                    const phases = [
+                        { p: 'α', col: '#c084fc', hRatio: 0.92 },
+                        { p: 'β', col: '#a855f7', hRatio: 0.80 },
+                        { p: 'γ', col: '#818cf8', hRatio: 0.75 },
+                        { p: 'δ', col: '#38bdf8', hRatio: 0.64 },
+                        { p: "δ'", col: '#22d3ee', hRatio: 0.68 },
+                        { p: 'ε', col: '#7dd3fc', hRatio: 0.72 }
+                    ];
+                    const activePhaseIdx = Math.floor((timestamp * 0.0011) % phases.length);
+                    const gap = (bw - 44) / phases.length;
+                    const barW = Math.max(20, gap - 10);
+                    const baseLineY = by + bh - 36;
+                    const maxBarH = bh * 0.44;
+
+                    phases.forEach((ph, i) => {
+                        const x = bx + 22 + i * gap + (gap - barW) / 2;
+                        const bhCur = maxBarH * ph.hRatio;
+                        const y = baseLineY - bhCur;
+                        const isAct = i === activePhaseIdx;
+
+                        puChemCtx.fillStyle = isAct ? ph.col : 'rgba(148, 163, 184, 0.16)';
+                        puChemCtx.beginPath();
+                        puChemCtx.roundRect(x, y, barW, bhCur, 6);
+                        puChemCtx.fill();
+
+                        puChemCtx.fillStyle = isAct ? '#ffffff' : '#94a3b8';
+                        puChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                        puChemCtx.textAlign = 'center';
+                        puChemCtx.fillText(ph.p, x + barW / 2, baseLineY + 14);
+                    });
+
+                    puChemCtx.fillStyle = '#c084fc';
+                    puChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    puChemCtx.textAlign = 'center';
+                    puChemCtx.fillText('6 THÙ HÌNH RẮN: α, β, γ, δ, δ\', ε (BIẾN ĐỔI MẬT ĐỘ THEO PHA)', midX, by + 22);
+                } else if (activePuScen === 'oxidation') {
+                    // 4 trạng thái oxy hóa +3, +4, +5, +6
+                    const states = [
+                        { ox: '+3', ion: 'Pu³⁺', col: '#7dd3fc' },
+                        { ox: '+4', ion: 'Pu⁴⁺', col: '#c084fc' },
+                        { ox: '+5', ion: 'PuO₂⁺', col: '#22d3ee' },
+                        { ox: '+6', ion: 'PuO₂²⁺', col: '#f472b6' }
+                    ];
+                    const activeIdx = Math.floor((timestamp * 0.0011) % states.length);
+                    const spanW = bw - 48;
+                    const stepX = spanW / (states.length - 1);
+                    const startX = bx + 24;
+
+                    states.forEach((st, idx) => {
+                        const sx = startX + idx * stepX;
+                        const isCur = idx === activeIdx;
+
+                        puChemCtx.beginPath();
+                        puChemCtx.arc(sx, midY, isCur ? 23 : 18, 0, Math.PI * 2);
+                        puChemCtx.fillStyle = isCur ? 'rgba(192, 132, 252, 0.25)' : 'rgba(15, 23, 42, 0.9)';
+                        puChemCtx.fill();
+                        puChemCtx.strokeStyle = st.col;
+                        puChemCtx.lineWidth = isCur ? 2.5 : 1.6;
+                        puChemCtx.stroke();
+
+                        puChemCtx.fillStyle = '#ffffff';
+                        puChemCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                        puChemCtx.textAlign = 'center';
+                        puChemCtx.textBaseline = 'middle';
+                        puChemCtx.fillText(st.ox, sx, midY - 4);
+                        puChemCtx.fillStyle = st.col;
+                        puChemCtx.font = '9px "JetBrains Mono", monospace';
+                        puChemCtx.fillText(st.ion, sx, midY + 8);
+                    });
+
+                    puChemCtx.fillStyle = '#7dd3fc';
+                    puChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    puChemCtx.textAlign = 'center';
+                    puChemCtx.fillText('TRẠNG THÁI OXY HÓA +3, +4, +5, +6 CỦA PLUTONI', midX, by + bh - 14);
+                } else {
+                    // Nhiên liệu MOX & nguồn nhiệt 238Pu (RTG)
+                    const leftX = bx + bw * 0.28;
+                    const rightX = bx + bw * 0.72;
+                    const pulse = 0.9 + 0.1 * Math.sin(timestamp * 0.004);
+
+                    // Khối MOX
+                    puChemCtx.fillStyle = 'rgba(168, 85, 247, 0.18)';
+                    puChemCtx.strokeStyle = '#c084fc';
+                    puChemCtx.lineWidth = 2;
+                    puChemCtx.beginPath();
+                    puChemCtx.roundRect(leftX - 44, midY - 28, 88, 56, 12);
+                    puChemCtx.fill();
+                    puChemCtx.stroke();
+
+                    puChemCtx.fillStyle = '#ffffff';
+                    puChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    puChemCtx.textAlign = 'center';
+                    puChemCtx.textBaseline = 'middle';
+                    puChemCtx.fillText('MOX', leftX, midY - 6);
+                    puChemCtx.fillStyle = '#c084fc';
+                    puChemCtx.font = '9px "JetBrains Mono", monospace';
+                    puChemCtx.fillText('(U,Pu)O₂', leftX, midY + 10);
+
+                    // Nguồn nhiệt 238Pu RTG
+                    puChemCtx.beginPath();
+                    puChemCtx.arc(rightX, midY, 26 * pulse, 0, Math.PI * 2);
+                    puChemCtx.fillStyle = 'rgba(34, 211, 238, 0.24)';
+                    puChemCtx.fill();
+                    puChemCtx.strokeStyle = '#22d3ee';
+                    puChemCtx.lineWidth = 2;
+                    puChemCtx.stroke();
+
+                    puChemCtx.fillStyle = '#ffffff';
+                    puChemCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                    puChemCtx.fillText('²³⁸Pu', rightX, midY - 4);
+                    puChemCtx.fillStyle = '#22d3ee';
+                    puChemCtx.font = '9px "JetBrains Mono", monospace';
+                    puChemCtx.fillText('RTG', rightX, midY + 8);
+
+                    puChemCtx.fillStyle = '#22d3ee';
+                    puChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    puChemCtx.fillText('NHIÊN LIỆU MOX (²³⁹Pu) & NGUỒN NHIỆT ²³⁸Pu', midX, by + bh - 14);
+                }
+
+                puChemCtx.fillStyle = '#94a3b8';
+                puChemCtx.font = '11px "Inter", sans-serif';
+                puChemCtx.textAlign = 'center';
+                puChemCtx.fillText('Mô phỏng trực quan 2D thù hình, hóa trị & ứng dụng hạt nhân Plutoni', width / 2, height - 10);
+            }
+
+            requestAnimationFrame(drawPuChemSimulation);
+        }
+
+        // Xử lý thay đổi kích thước cửa sổ cho toàn bộ Canvas
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizePuDecayCanvas();
+            resizePuChemCanvas();
+        });
+
+        // Khởi chạy toàn bộ trang web & mô phỏng sau khi tải trang
+        window.onload = function () {
+            renderPuShellGrid();
+            syncPuNucleusUI();
+            setPuScenario('allotrope');
+
+            resizeAtomCanvas();
+            resizePuDecayCanvas();
+            resizePuChemCanvas();
+
+            updatePuDecaySim();
+
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawPuChemSimulation);
+        };
+    </script>
+</body>
+</html>
